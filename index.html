@@ -45,6 +45,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #dtheme{white-space:pre-line;text-align:center;line-height:1.35;font-weight:700;font-size:15px}
 #s-draw{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 figure button{margin-top:6px}
+.cvw.gw::after{background-image:linear-gradient(to right,rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.6) 1px,transparent 1px)}
 </style>
 </head>
 <body>
@@ -106,7 +107,7 @@ figure button{margin-top:6px}
 <div class="row"><b id="dwho"></b><span id="dtheme"></span><span class="timer" id="timer"></span></div>
 <div class="cvw" id="cvw"><canvas id="cv" width="16" height="16"></canvas></div>
 <div class="tools" id="sws"></div>
-<div class="tools"><div class="col"><button class="ib" id="undo" aria-label="アンドゥ" title="アンドゥ"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="ib" id="redo" aria-label="リドゥ" title="リドゥ"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><button class="ib tl on" id="t-grid" aria-label="グリッド" title="グリッド"><svg viewBox="0 0 24 24"><circle class="f" cx="6" cy="6" r="1.6"/><circle class="f" cx="12" cy="6" r="1.6"/><circle class="f" cx="18" cy="6" r="1.6"/><circle class="f" cx="6" cy="12" r="1.6"/><circle class="f" cx="12" cy="12" r="1.6"/><circle class="f" cx="18" cy="12" r="1.6"/><circle class="f" cx="6" cy="18" r="1.6"/><circle class="f" cx="12" cy="18" r="1.6"/><circle class="f" cx="18" cy="18" r="1.6"/></svg></button></div><div class="col"><button class="ib tl" id="t-pen" aria-label="ペン" title="ペン"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button><button class="ib tl" id="t-er" aria-label="消しゴム" title="消しゴム"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M5 15 14 6l5 5-7 7H8z"/></svg></button><button class="ib tl" id="t-fill" aria-label="バケツ" title="バケツ"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7-6 6a2 2 0 0 1-3 0z"/><path d="M5 11h14"/><path d="M20 15c1 1.5 2 2.5 2 4a2 2 0 0 1-4 0c0-1.5 1-2.5 2-4z"/></svg></button></div></div>
+<div class="tools"><div class="col"><button class="ib" id="undo" aria-label="アンドゥ" title="アンドゥ"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="ib" id="redo" aria-label="リドゥ" title="リドゥ"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><button class="ib tl on" id="t-grid" aria-label="グリッド" title="グリッド"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h16"/></svg></button></div><div class="col"><button class="ib tl" id="t-pen" aria-label="ペン" title="ペン"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button><button class="ib tl" id="t-er" aria-label="消しゴム" title="消しゴム"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M5 15 14 6l5 5-7 7H8z"/></svg></button><button class="ib tl" id="t-fill" aria-label="バケツ" title="バケツ"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7-6 6a2 2 0 0 1-3 0z"/><path d="M5 11h14"/><path d="M20 15c1 1.5 2 2.5 2 4a2 2 0 0 1-4 0c0-1.5 1-2.5 2-4z"/></svg></button></div></div>
 <button class="main" id="done">描きおわった</button>
 </section>
 
@@ -119,7 +120,7 @@ figure button{margin-top:6px}
 <p style="text-align:center"><button class="hide" id="grefresh">更新</button></p>
 <div style="margin-top:18px"><button class="main" id="again">もう1回あそぶ</button></div>
 </section>
-<p class="sub" style="text-align:center;font-size:12px">ver.10</p>
+<p class="sub" style="text-align:center;font-size:12px">ver.11</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <script>
@@ -182,7 +183,15 @@ $("t-pen").classList.toggle("on",st.tool==="pen");$("t-fill").classList.toggle("
 $("t-pen").onclick=function(){st.tool="pen";tools()};
 $("t-er").onclick=function(){st.tool="er";tools()};
 $("t-fill").onclick=function(){st.tool="fill";tools()};
-$("t-grid").onclick=function(){var w=$("cvw");w.classList.toggle("off");$("t-grid").classList.toggle("on",!w.classList.contains("off"))};
+var GRID_MODES=["white","black","none"],GRID_NAMES={white:"白",black:"黒",none:"なし"},gridMode=1;
+$("t-grid").onclick=function(){
+gridMode=(gridMode+1)%GRID_MODES.length;
+var m=GRID_MODES[gridMode],w=$("cvw");
+w.classList.toggle("gw",m==="white");
+w.classList.toggle("off",m==="none");
+$("t-grid").classList.toggle("on",m!=="none");
+$("t-grid").title="グリッド:"+GRID_NAMES[m];
+$("t-grid").setAttribute("aria-label","グリッド:"+GRID_NAMES[m])};
 $("show").onclick=function(){if(st.online){reveal();return}gallery()};
 function snap(){st.undo.push(st.grid.slice());if(st.undo.length>50)st.undo.shift();st.redo=[]}
 $("undo").onclick=function(){if(!st.undo.length)return;st.redo.push(st.grid.slice());st.grid=st.undo.pop();redraw()};
